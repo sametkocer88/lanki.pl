@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="number" id="productId" placeholder="Silinecek ID">
+<button onclick="deleteProduct()">Ürünü Sil</button>
+
+<script>
+function deleteProduct() {
+    const id = document.getElementById("productId").value;
+
+    fetch("/api/products/" + id, {
+        method: "DELETE"
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Silme işlemi tamamlandı");
+        console.log(data);
+    });
+}
+</script>
+
+</body>
+</html>

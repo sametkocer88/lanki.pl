@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Lanki Home</title>
+
+<style>
+
+  .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 80%;
+  max-width: 800px;
+}
+
+.modal iframe {
+  width: 100%;
+  height: 450px;
+}
+body{
+  font-family:Arial;
+  background:#f3efe7;
+  padding:30px;
+}
+
+.top-logo{
+  position:fixed;
+  top:25px;
+  left:-75px;
+  z-index:1000;
+}
+
+.whatsapp-order{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  background:#25D366;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.bottom-bar{
+  position:fixed;
+  bottom:0;
+  left: 0px;
+  width:100%;
+  height:70px;
+  background:#fff;
+  border-top:1px solid #ddd;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.top-products{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.top-products img{
+  width:42px;
+  height:42px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.lang-switch{
+  position:fixed;
+  top:22px;
+  right:85px; /* sepetten mesafe */
+  display:flex;
+  gap:10px;
+  align-items:center;
+  z-index:1000;
+}
+
+.flag{
+  width:20px;
+  height:14px;
+  cursor:pointer;
+  opacity:0.7;
+  transition:0.2s;
+  border-radius:3px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.15);
+}
+
+.flag:hover{
+  opacity:1;
+  transform:scale(1.1);
+}
+
+.flag.active{
+  opacity:1;
+  outline:2px solid #000;
+}
+
+.visits{
+  font-size:14px;
+  color:#444;
+  font-weight:500;
+  margin-right:100px;
+}
+
+.top-logo img{
+  height: 150px;
+  opacity:0.95;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.15));
+}
+
+h1{ margin-bottom:20px; }
+
+.cart-icon{
+  position:fixed;
+  top:20px;
+  right:25px;
+  font-size:22px;
+  cursor:pointer;
+  z-index:999;
+}
+
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:black;
+  color:white;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:50%;
+}
+
+#filters{
+  margin-top:145px;
+  margin-bottom:25px;
+}
+
+.filter-btn{
+  padding:10px 18px;
+  margin-right:10px;
+  border:none;
+  background:black;
+  color:white;
+  cursor:pointer;
+  border-radius:20px;
+}
+
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.card{
+  width:260px;
+  background:white;
+  padding:12px;
+  border-radius:14px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  cursor:pointer;
+}
+
+.card img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* POPUP */
+
+.popup{
+  position:fixed;
+  bottom:-100%;
+  left:0;
+  width:100%;
+  height:85%;
+  display:flex;
+  justify-content:center;
+  transition:0.35s;
+}
+
+.popup.active{ bottom:0; }
+
+.popup-content{
+  width:92%;
+  max-width:500px;
+  background:#e9eddc;
+  border-radius:20px 20px 0 0;
+  padding:20px;
+  overflow:auto;
+  box-shadow:0 -10px 40px rgba(0,0,0,0.25);
+}
+
+.popup img{
+  width:100%;
+  max-width:350px;
+  margin:0 auto 15px auto;
+  display:block;
+}
+
+.variant-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+
+.variant-card{
+  padding:10px;
+  border-radius:10px;
+  background:white;
+  border:2px solid transparent;
+  cursor:pointer;
+  position:relative;
+}
+
+.variant-card.out{
+  opacity:0.4;
+  cursor:not-allowed;
+}
+
+.variant-card.selected{
+  border:2px solid #7f8a63;
+  background:#cfd8a6;
+}
+
+.variant-card.selected::after{
+  content:"✔";
+  position:absolute;
+  bottom:6px;
+  right:8px;
+  font-size:14px;
+  font-weight:bold;
+  color:#4f5a3a;
+}
+
+.add-cart{
+  margin-top:15px;
+  padding:12px;
+  width:100%;
+  background:black;
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.add-cart.disabled{
+  background:#999;
+  cursor:not-allowed;
+}
+
+/* SEPET PANELİ */
+
+.cart-panel{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100%;
+  background:white;
+  box-shadow:-5px 0 25px rgba(0,0,0,0.2);
+  transition:0.3s;
+  padding:20px;
+  overflow:auto;
+  z-index:1000;
+}
+
+.cart-panel.open{
+  right:0;
+}
+
+.cart-item{
+  border-bottom:1px solid #eee;
+  padding:10px 0;
+}
+
+/* YENİ EKLENEN: SEPETTE FOTO */
+
+.cart-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.cart-row img{
+  width:45px;
+  height:45px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.cart-info{
+  flex:1;
+}
+
+.cart-controls button{
+  margin:3px;
+}
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.close-cart{
+  font-size:42px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="top-logo" onclick="window.location.href='/'" style="cursor:pointer;">
+  <img src="lanki-home.png" alt="Lanki Home">
+</div>
+
+<div class="lang-switch">
+  <img src="https://flagcdn.com/w20/pl.png" onclick="changeLang('pl')" class="flag">
+  <img src="https://flagcdn.com/w20/gb.png" onclick="changeLang('en')" class="flag">
+  <img src="https://flagcdn.com/w20/tr.png" onclick="changeLang('tr')" class="flag">
+</div>
+
+<div class="cart-icon" onclick="toggleCart()">
+🛒
+<span id="cartCount" class="cart-count">0</span>
+</div>
+
+<div id="filters"></div>
+<div class="grid" id="products"></div>
+
+<div id="popup" class="popup">
+  <div id="popupContent" class="popup-content"></div>
+</div>
+
+<div id="cartPanel" class="cart-panel">
+  <div class="cart-header">
+  <h2 data-lang="cart"></h2>
+  <span class="close-cart" onclick="toggleCart()">🚪</span>
+</div>
+  <div id="cartItems"></div>
+  <h3 id="totalPrice"></h3>
+  <button class="whatsapp-order" onclick="sendWhatsAppOrder()">
+<span data-lang="whatsappOrder"></span>
+</button>
+</div>
+
+<div class="bottom-bar">
+  <div class="top-products" id="topProductsHome"></div>
+  <div class="visits" data-lang="visits"></div>
+</div>
+
+<script>
+
+const translations = {
+  pl: {
+    all: "Wszystkie",
+    cart: "Koszyk",
+    addToCart: "Dodaj do koszyka",
+    outOfStock: "Brak w magazynie",
+    total: "Suma",
+    emptyCart: "Koszyk jest pusty",
+    selectVariant: "Wybierz wariant",
+    whatsappOrder: "Wyślij zamówienie przez WhatsApp",
+    visits: "Odwiedziny",
+    added: "Dodano do koszyka ✓",
+    options: "Opcje",
+    stock: "Stan",
+    topViewed: "Najczęściej oglądane:",
+    orderMessage: "Dzień dobry, chciałbym złożyć zamówienie:"
+  },
+
+  tr: {
+    all: "Tümü",
+    cart: "Sepet",
+    addToCart: "Sepete Ekle",
+    outOfStock: "Tükendi",
+    total: "Toplam",
+    emptyCart: "Sepet boş",
+    selectVariant: "Lütfen varyant seçin",
+    whatsappOrder: "Siparişi WhatsApp ile Gönder",
+    visits: "Ziyaretler",
+    added: "Sepete eklendi ✓",
+    options: "Seçenekler",
+    stock: "Stok",
+    topViewed: "En Çok Görüntülenenler:",
+    orderMessage: "merhaba bu urunleri satin almak istiyorum:"
+  },
+
+  en: {
+    all: "All",
+    cart: "Cart",
+    addToCart: "Add to Cart",
+    outOfStock: "Out of stock",
+    total: "Total",
+    emptyCart: "Cart is empty",
+    selectVariant: "Please select a variant",
+    whatsappOrder: "Send order via WhatsApp",
+    visits: "Visits",
+    added: "Added to cart ✓",
+    options: "Options",
+    stock: "Stock",
+    topViewed: "Most Viewed:",
+    orderMessage: "hello, i want to buy these products:"
+  }
+};
+
+let currentLang = localStorage.getItem("lang") || "pl";
+
+function applyTranslations() {
+  document.querySelectorAll("[data-lang]").forEach(el => {
+    const key = el.getAttribute("data-lang");
+    el.innerText = translations[currentLang][key];
+  });
+}
+
+function changeLang(lang){
+  currentLang = lang;
+  localStorage.setItem("lang", lang);
+  document.documentElement.lang = lang;
+
+  updateActiveFlag();  // 👈 EKLE
+
+  createFilters();
+  loadTopProductsHome();
+  applyTranslations();
+}
+
+let allProducts=[];
+let categories=[];
+let selectedVariant=null;
+let currentProduct=null;
+
+async function loadTopProductsHome(){
+  const res = await fetch("/products");
+  const products = await res.json();
+
+  const homeProducts = products
+    .filter(p => p.collection === "home")
+    .sort((a,b)=> (b.clicks||0) - (a.clicks||0))
+    .slice(0,10);
+
+  const container = document.getElementById("topProductsHome");
+  container.innerHTML = `<b>${translations[currentLang].topViewed}</b>`;
+
+  homeProducts.forEach(p=>{
+    const img = document.createElement("img");
+    img.src = p.image;
+    img.onclick = ()=>openPopup(p);
+    container.appendChild(img);
+  });
+}
+
+function getCart(){
+  return JSON.parse(localStorage.getItem("cart")||"[]");
+}
+
+function saveCart(cart){
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount(){
+  const cart=getCart();
+  document.getElementById("cartCount").innerText=cart.length;
+}
+
+function toggleCart(){
+  const panel=document.getElementById("cartPanel");
+  panel.classList.toggle("open");
+  renderCart();
+}
+
+function sendWhatsAppOrder(){
+
+  const cart = getCart();
+
+  if(cart.length === 0){
+    alert(translations[currentLang].emptyCart);
+    return;
+  }
+
+  fetch("/products")
+  .then(res => res.json())
+  .then(products => {
+
+    let message = translations[currentLang].orderMessage + "%0A%0A";
+
+    let total = 0;
+
+    cart.forEach(item => {
+      const product = products.find(p => p.id === item.productId);
+      if(!product) return;
+
+      const variant = product.variants[item.variant];
+      const qty = item.qty || 1;
+      const price = parseFloat(variant.price);
+      const currency = product.currency==="PLN"?"zł":"₺";
+
+      total += price * qty;
+
+      message += `• ${product.name} (${variant.option1||""} ${variant.option2||""}) x${qty} - ${price}${currency}%0A`;
+    });
+
+    message += `%0ASuma: ${total} zł%0A`;
+
+    const phone = "48730856459";
+    const url = `https://wa.me/${phone}?text=${message}`;
+
+    window.open(url, "_blank");
+  });
+}
+
+async function renderCart(){
+
+  const res = await fetch("/products");
+  const freshProducts = await res.json();
+
+  const cart=getCart();
+  const container=document.getElementById("cartItems");
+  container.innerHTML="";
+  let total=0;
+  let currencySymbol="";
+
+  cart.forEach((item,i)=>{
+    const product=freshProducts.find(p=>p.id===item.productId);
+    if(!product) return;
+
+    const variant=product.variants[item.variant];
+
+    const qty = item.qty || 1;
+    const price = parseFloat(variant.price);
+    const currency = product.currency==="PLN"?"zł":"₺";
+
+    currencySymbol = currency; // ← BURASI ÖNEMLİ
+
+    total += price * qty;
+
+    container.innerHTML+=`
+      <div class="cart-item">
+        <div class="cart-row">
+          <img src="${product.image}">
+          <div class="cart-info">
+            <b>${product.name}</b><br>
+            ${variant.option1||""} ${variant.option2||""}<br>
+            ${price} ${currency}
+            <br><br>
+
+            <button onclick="decreaseQty(${i})">−</button>
+            <b>${qty}</b>
+            <button onclick="increaseQty(${i})">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("totalPrice").innerText =
+    cart.length > 0
+      ? translations[currentLang].total + ": " + total+ " " + currencySymbol
+      : translations[currentLang].emptyCart;
+}
+
+async function increaseQty(i){
+  const cart = getCart();
+  const item = cart[i];
+
+  await fetch("/update-stock", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      productId: item.productId,
+      variantIndex: item.variant,
+      change: -1
+    })
+  });
+
+  item.qty += 1;
+
+  saveCart(cart);
+  renderCart();
+}
+
+async function decreaseQty(i){
+  const cart = getCart();
+  const item = cart[i];
+
+  await fetch("/update-stock", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      productId: item.productId,
+      variantIndex: item.variant,
+      change: +1
+    })
+  });
+
+  item.qty -= 1;
+
+  if(item.qty <= 0){
+    cart.splice(i,1);
+  }
+
+  saveCart(cart);
+  renderCart();
+}
+
+function removeItem(i){
+  const cart=getCart();
+  cart.splice(i,1);
+  saveCart(cart);
+  renderCart();
+}
+
+async function init(){
+
+  const resP=await fetch("/products");
+  const products=await resP.json();
+
+  const resC=await fetch("/categories");
+  const cats=await resC.json();
+
+  allProducts=products.filter(p=>p.collection==="home");
+  categories=cats.home||[];
+
+  createFilters();
+  renderProducts(allProducts);
+  updateCartCount();
+
+  await loadTopProductsHome();
+
+  applyTranslations();
+
+  updateActiveFlag();
+}
+
+function updateActiveFlag(){
+  document.querySelectorAll(".flag").forEach(f=>{
+    f.classList.remove("active");
+  });
+
+  const active = document.querySelector(
+    `img[onclick="changeLang('${currentLang}')"]`
+  );
+
+  if(active){
+    active.classList.add("active");
+  }
+}
+
+function createFilters(){
+  const filters=document.getElementById("filters");
+  filters.innerHTML="";
+
+  const allBtn=document.createElement("button");
+  allBtn.className="filter-btn";
+  allBtn.innerText = translations[currentLang].all;
+  allBtn.onclick=()=>renderProducts(allProducts);
+  filters.appendChild(allBtn);
+
+  categories.forEach(cat=>{
+    const btn=document.createElement("button");
+    btn.className="filter-btn";
+    btn.innerText=cat;
+    btn.onclick=()=>{
+      const filtered=allProducts.filter(p=>p.category===cat);
+      renderProducts(filtered);
+    };
+    filters.appendChild(btn);
+  });
+}
+
+function renderProducts(list){
+
+  const grid=document.getElementById("products");
+  grid.innerHTML="";
+
+  list.forEach(p=>{
+
+    const price=p.variants[0]?.price||0;
+    const currency=p.currency==="PLN"?"zł":"₺";
+
+    const card=document.createElement("div");
+    card.className="card";
+    card.onclick=()=>openPopup(p);
+
+    if(p.youtubeVideoId && p.youtubeVideoId.trim() !== ""){
+
+  card.innerHTML = `
+  <div style="
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    background:#000;
+  ">
+
+    <!-- Thumbnail -->
+    <img 
+      src="https://img.youtube.com/vi/${p.youtubeVideoId}/hqdefault.jpg"
+      style="
+        width:100%;
+        height:100%;
+        object-fit:cover;
+      "
+      class="thumb"
+    >
+
+    <!-- Video -->
+    <iframe
+      class="video"
+      src=""
+      style="
+        width:100%;
+        height:100%;
+        position:absolute;
+        top:0;
+        left:0;
+        opacity:0;
+        pointer-events:none;
+      ">
+    </iframe>
+
+  </div>
+
+  <h4>${p.name}</h4>
+  <p>${price} ${currency}</p>
+`;
+
+const container = card.querySelector("div");
+const iframe = card.querySelector(".video");
+const thumb = card.querySelector(".thumb");
+
+container.onmouseenter = () => {
+  iframe.src = `https://www.youtube.com/embed/${p.youtubeVideoId}?autoplay=1&mute=1`;
+  iframe.style.opacity = "1";
+  thumb.style.opacity = "0";   
+};
+
+container.onmouseleave = () => {
+  iframe.src = "";
+  iframe.style.opacity = "0";
+  thumb.style.opacity = "1";  
+};
+
+} else {
+
+  card.innerHTML = `
+    <img src="${p.image}">
+    <h4>${p.name}</h4>
+    <p>${price} ${currency}</p>
+  `;
+
+}
+    grid.appendChild(card);
+  });
+}
+function openPopup(product){
+
+  console.log("VIDEO:", product.youtubeVideoId);
+
+  fetch("/product-click/" + product.id, {
+    method: "POST"
+  });
+
+  currentProduct=product;
+  selectedVariant=null;
+
+  const popup=document.getElementById("popup");
+  const content=document.getElementById("popupContent");
+
+  const currency=product.currency==="PLN"?"zł":"₺";
+
+  let variantsHTML="";
+  let allOut=true;
+
+  product.variants.forEach((v,index)=>{
+
+    if(v.stock>0) allOut=false;
+
+    variantsHTML+=`
+      <div class="variant-card ${v.stock==0?'out':''}" 
+      onclick="${v.stock>0?`selectVariant(this, ${index})`:''}">
+        ${v.option1||""} ${v.option2||""}<br>
+        <small>${v.price} ${currency}</small><br>
+        <small>${translations[currentLang].stock}: ${v.stock}</small>
+      </div>
+    `;
+  });
+
+  content.innerHTML=`
+    <img src="${product.image}">
+    <h2>${product.name}</h2>
+    <p>${product.description}</p>
+
+${product.youtubeVideoId ? `<button onclick="openVideo('${product.youtubeVideoId}')" style="margin-top:10px;">🎬 Videoyu İzle</button>` : ""}
+
+    <h3>${translations[currentLang].options}</h3>
+    <div class="variant-grid">${variantsHTML}</div>
+
+    <button id="addBtn" class="add-cart ${allOut?'disabled':''}" 
+    ${allOut?'disabled':''}>
+    ${allOut ? translations[currentLang].outOfStock : translations[currentLang].addToCart}
+    </button>
+  `;
+
+  if(!allOut){
+    document.getElementById("addBtn").onclick=addToCart;
+  }
+
+  popup.classList.add("active");
+}
+
+function selectVariant(el,index){
+  if(currentProduct.variants[index].stock==0) return;
+
+  document.querySelectorAll(".variant-card").forEach(c=>c.classList.remove("selected"));
+  el.classList.add("selected");
+  selectedVariant=index;
+}
+
+async function addToCart(){
+
+  if(selectedVariant===null){
+    alert(translations[currentLang].selectVariant);
+    return;
+  }
+
+  const variant=currentProduct.variants[selectedVariant];
+
+  if(variant.stock==0){
+    alert(translations[currentLang].outOfStock);
+    return;
+  }
+
+  const cart=getCart();
+
+// aynı ürün var mı kontrol et
+const existing = cart.find(item =>
+  item.productId === currentProduct.id &&
+  item.variant === selectedVariant
+);
+
+await fetch("/update-stock", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    productId: currentProduct.id,
+    variantIndex: selectedVariant,
+    change: -1
+  })
+});
+
+if(existing){
+  existing.qty += 1;
+}else{
+  cart.push({
+    productId:currentProduct.id,
+    variant:selectedVariant,
+    qty:1
+  });
+}
+
+saveCart(cart);
+
+  const panel=document.getElementById("cartPanel");
+  if(panel.classList.contains("open")){
+    renderCart();
+  }
+
+  alert(translations[currentLang].added);
+}
+
+document.getElementById("popup").onclick=function(e){
+  if(e.target.id==="popup"){
+    this.classList.remove("active");
+  }
+};
+
+init();
+
+function openVideo(id){
+  document.getElementById("videoFrame").src =
+    "https://www.youtube.com/embed/" + id + "?autoplay=1";
+
+  document.getElementById("videoModal").style.display = "flex";
+}
+
+function closeVideo(){
+  document.getElementById("videoModal").style.display = "none";
+  document.getElementById("videoFrame").src = "";
+}
+
+</script>
+
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeVideo()" style="color:white;cursor:pointer;">X</span>
+    <iframe id="videoFrame"></iframe>
+  </div>
+</div>
+
+</body>
+</html>

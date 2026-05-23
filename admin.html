@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Lanki Admin</title>
+
+<style>
+body{
+  background:#f4f4f4;
+  font-family:Arial;
+}
+
+.container{
+  width:900px;
+  margin:40px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 25px rgba(0,0,0,0.1);
+}
+
+h2{
+  margin-top:40px;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+
+button{
+  padding:10px 14px;
+  border:none;
+  background:black;
+  color:white;
+  cursor:pointer;
+}
+
+.variant{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.product{
+  display:flex;
+  gap:15px;
+  border:1px solid #ddd;
+  padding:10px;
+  margin-top:10px;
+}
+
+.product{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  border:1px solid #ddd;
+  padding:12px;
+  margin-top:10px;
+  justify-content:space-between;
+}
+
+.product-left{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.product-info{
+  font-size:14px;
+}
+
+.product-actions{
+  display:flex;
+  gap:8px;
+}
+
+.share-btn{
+  background:#E1306C;
+}
+
+.product img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Lanki Admin Panel</h1>
+
+<h2>Ürün Ekle</h2>
+
+<form id="productForm">
+
+<input name="name" placeholder="Ürün adı" required>
+<input name="description" placeholder="Açıklama" required>
+
+<label>Koleksiyon</label>
+<select name="collection" id="collectionSelect">
+  <option value="home">Home</option>
+  <option value="style">Style</option>
+</select>
+
+<label>Kategori</label>
+<select name="category" id="categorySelect"></select>
+
+<label>Para Birimi</label>
+<select name="currency">
+  <option value="PLN">PLN</option>
+  <option value="TRY">TRY</option>
+</select>
+
+<input type="file" name="image" required>
+
+<label>YouTube Video ID</label>
+<input type="text" name="youtubeVideoId" placeholder="örn: dQw4w9WgXcQ">
+
+<h3>Varyantlar</h3>
+<div id="variants"></div>
+
+<button type="button" onclick="addVariant()">+ Varyant Ekle</button>
+
+<br><br>
+<button type="submit">Ürünü Kaydet</button>
+</form>
+
+<h2>Kategori Yönetimi</h2>
+
+<select id="catCollection">
+  <option value="home">Home</option>
+  <option value="style">Style</option>
+</select>
+
+<input id="newCategory" placeholder="Kategori adı">
+
+<button onclick="addCategory()">Kategori Ekle</button>
+
+<h3>Mevcut Kategoriler</h3>
+<div id="categoryList"></div>
+
+<h2>Ürünler</h2>
+<div id="productList"></div>
+
+</div>
+
+<script>
+
+const variantsDiv = document.getElementById("variants");
+
+function shareProduct(image, name){
+  const text = `${name} - Lanki`;
+
+  // resmi yeni sekmede aç
+  window.open(image, "_blank");
+
+  // açıklamayı panoya kopyala
+  navigator.clipboard.writeText(text);
+
+  alert("Ürün resmi açıldı.\nAçıklama panoya kopyalandı.\nInstagram'a yapıştırabilirsiniz.");
+}
+
+function addVariant(){
+  const div = document.createElement("div");
+  div.className="variant";
+  div.innerHTML=`
+    <input placeholder="Renk/Aroma">
+    <input placeholder="Beden">
+    <input placeholder="Stok" type="number">
+    <input placeholder="Fiyat" type="number">
+  `;
+  variantsDiv.appendChild(div);
+}
+
+/* ================= LOAD CATEGORIES ================= */
+
+async function loadCategories(){
+  const res = await fetch("/categories");
+  const data = await res.json();
+
+  const col = document.getElementById("catCollection").value;
+  const catSelect = document.getElementById("categorySelect");
+
+  catSelect.innerHTML="";
+
+  data[col].forEach(c=>{
+    const opt=document.createElement("option");
+    opt.value=c;
+    opt.textContent=c;
+    catSelect.appendChild(opt);
+  });
+
+  const list=document.getElementById("categoryList");
+  list.innerHTML="";
+
+  data[col].forEach(c=>{
+    const d=document.createElement("div");
+    d.innerHTML=c+` <button onclick="deleteCategory('${col}','${c}')">Sil</button>`;
+    list.appendChild(d);
+  });
+}
+
+document.getElementById("collectionSelect").onchange=loadCategories;
+document.getElementById("catCollection").onchange=loadCategories;
+
+/* ================= ADD CATEGORY ================= */
+
+async function addCategory(){
+  const name=document.getElementById("newCategory").value;
+  const collection=document.getElementById("catCollection").value;
+
+  await fetch("/admin/add-category",{
+    method:"POST",
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({collection,name})
+  });
+
+  loadCategories();
+}
+
+/* ================= DELETE CATEGORY ================= */
+
+async function deleteCategory(collection,name){
+  await fetch("/admin/delete-category",{
+    method:"DELETE",
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({collection,name})
+  });
+  loadCategories();
+}
+
+/* ================= ADD PRODUCT ================= */
+
+document.getElementById("productForm").onsubmit=async e=>{
+  e.preventDefault();
+
+  const form=new FormData(e.target);
+
+  const rows=document.querySelectorAll(".variant");
+  const arr=[];
+
+  rows.forEach(r=>{
+    const inputs=r.querySelectorAll("input");
+    arr.push({
+      option1:inputs[0].value,
+      option2:inputs[1].value,
+      stock:inputs[2].value,
+      price:inputs[3].value
+    });
+  });
+
+  form.append("variants",JSON.stringify(arr));
+
+  await fetch("/admin/add-product",{
+    method:"POST",
+    body:form
+  });
+
+  alert("Eklendi");
+  loadProducts();
+};
+
+/* ================= LOAD PRODUCTS ================= */
+
+async function loadProducts(){
+  const res=await fetch("/products");
+  const data=await res.json();
+
+  const list=document.getElementById("productList");
+  list.innerHTML="";
+
+  data.reverse().forEach(p=>{
+
+  // toplam stok hesapla
+  let totalStock = 0;
+  let prices = [];
+
+  p.variants.forEach(v=>{
+    totalStock += parseInt(v.stock || 0);
+    prices.push(parseFloat(v.price || 0));
+  });
+
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+
+  const d=document.createElement("div");
+  d.className="product";
+
+  d.innerHTML=`
+    <div class="product-left">
+      <img src="${p.image}">
+      <div class="product-info">
+        <b>${p.name}</b><br>
+        ${p.collection} / ${p.category}<br>
+        Varyant: ${p.variants.length}<br>
+        Toplam stok: ${totalStock}<br>
+        Fiyat: ${minPrice} - ${maxPrice}
+      </div>
+    </div>
+
+    <div class="product-actions">
+
+     ${p.youtubeVideoId && p.youtubeVideoId.trim() !== "" ? `<button onclick="openVideo('${p.youtubeVideoId}')">🎬</button>` : ""}
+
+      <button class="share-btn" onclick="shareProduct('${p.image}','${p.name}')">Paylaş</button>
+      <button onclick="deleteProduct(${p.id})">Sil</button>
+    </div>
+  `;
+
+  list.appendChild(d);
+});
+}
+
+/* ================= DELETE PRODUCT ================= */
+
+async function deleteProduct(id){
+  await fetch("/admin/delete-product/"+id,{method:"DELETE"});
+  loadProducts();
+}
+
+loadCategories();
+loadProducts();
+
+function openVideo(id){
+  document.getElementById("videoFrame").src =
+    "https://www.youtube.com/embed/" + id + "?autoplay=1";
+
+  document.getElementById("videoModal").style.display = "flex";
+}
+
+function closeVideo(){
+  document.getElementById("videoModal").style.display = "none";
+  document.getElementById("videoFrame").src = "";
+}
+
+</script>
+
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeVideo()" style="color:white;cursor:pointer;">X</span>
+    <iframe id="videoFrame" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+</body>
+</html>
+
+app.get("/admin.html", (req, res) => {
+  if(!req.session.isAdmin){
+    return res.redirect("/login.html");
+  }
+
+  res.sendFile(path.join(__dirname, "public/admin.html"));
+});

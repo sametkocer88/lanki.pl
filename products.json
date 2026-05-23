@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1774384049547,
+    "name": "vanilya",
+    "description": "vanilyani mum",
+    "collection": "home",
+    "category": "mumlar",
+    "currency": "PLN",
+    "image": "/uploads/1774384049544.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": 12,
+        "price": "12"
+      }
+    ],
+    "clicks": 22,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774384102020,
+    "name": "yesil mum",
+    "description": "yesil",
+    "collection": "home",
+    "category": "dekor urunu",
+    "currency": "PLN",
+    "image": "/uploads/1774384102015.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 7,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774384128798,
+    "name": "dekor",
+    "description": "kirmizi",
+    "collection": "home",
+    "category": "mumlar",
+    "currency": "PLN",
+    "image": "/uploads/1774384128794.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 5,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774384174196,
+    "name": "mavi",
+    "description": "kirmizi",
+    "collection": "home",
+    "category": "mumlar",
+    "currency": "PLN",
+    "image": "/uploads/1774384174195.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 3,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774385878561,
+    "name": "beri taki",
+    "description": "kirmizi",
+    "collection": "style",
+    "category": "tshirt",
+    "currency": "PLN",
+    "image": "/uploads/1774385878560.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 0,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774385908168,
+    "name": "takkki",
+    "description": "kirmizi",
+    "collection": "style",
+    "category": "iccamarisi",
+    "currency": "PLN",
+    "image": "/uploads/1774385908167.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 0,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774385919363,
+    "name": "her ne boksa",
+    "description": "kirmizi",
+    "collection": "style",
+    "category": "iccamarisi",
+    "currency": "PLN",
+    "image": "/uploads/1774385919362.jpg",
+    "variants": [
+      {
+        "option1": "soya",
+        "option2": "kirmizi",
+        "stock": "133",
+        "price": "15"
+      },
+      {
+        "option1": "parafin",
+        "option2": "sari",
+        "stock": "13",
+        "price": "12"
+      }
+    ],
+    "clicks": 0,
+    "youtubeVideoId": "BxpLC81s_i8"
+  },
+  {
+    "id": 1774717555706,
+    "name": "Lilit with book",
+    "description": "Odkryj swoją kreatywność dzięki wyjątkowej świecy w kształcie sowy, którą możesz samodzielnie pomalować. Ten produkt w koncepcji DIY pozwala na pełną personalizację i stworzenie unikalnej dekoracji. Zapewnia przyjemne doświadczenie twórcze, a po ukończeniu wnosi do wnętrza ciepły i estetyczny klimat. To także doskonały pomysł na prezent, który ma osobisty charakter. Świeca w kształcie sowy wprowadza wartość rękodzieła do Twojej przestrzeni.",
+    "collection": "home",
+    "category": "mumlar",
+    "currency": "PLN",
+    "image": "/uploads/1774717555697.png",
+    "variants": [
+      {
+        "option1": "Lavender",
+        "option2": "s",
+        "stock": "10",
+        "price": "15"
+      },
+      {
+        "option1": "Ginger",
+        "option2": "s",
+        "stock": "5",
+        "price": "15"
+      }
+    ],
+    "clicks": 3,
+    "youtubeVideoId": "Sf4ugivBu_Q"
+  }
+]

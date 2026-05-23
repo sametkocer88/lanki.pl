@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ürün Detay</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #f6f2ed;
+    color: #2c2c2c;
+}
+
+.container {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.product-wrapper {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.product-name {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #7a746e;
+}
+
+.product-meta {
+    font-size: 14px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="productDetail" class="product-wrapper">
+        Yükleniyor...
+    </div>
+</div>
+
+<script>
+function getProductId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+}
+
+function loadProduct() {
+    const id = getProductId();
+
+    fetch("/api/products")
+        .then(res => res.json())
+        .then(products => {
+
+            const product = products.find(p => p.id == id);
+
+            const container = document.getElementById("productDetail");
+
+            if (!product) {
+                container.innerHTML = "Ürün bulunamadı.";
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${product.price} TL</div>
+                <div class="product-meta">
+                    Koleksiyon: ${product.collection} <br>
+                    Kategori: ${product.category} <br>
+                    Stok: ${product.stock}
+                </div>
+            `;
+        });
+}
+
+loadProduct();
+</script>
+
+</body>
+</html>

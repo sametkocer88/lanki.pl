@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+</head>
+<body style="font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;">
+
+<div>
+<h2>Admin Giriş</h2>
+
+<input id="user" placeholder="Kullanıcı adı"><br><br>
+<input id="pass" type="password" placeholder="Şifre"><br><br>
+
+<button onclick="login()">Giriş Yap</button>
+
+<p id="error" style="color:red;"></p>
+</div>
+
+<script>
+function login(){
+  fetch("/admin-login",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      username: document.getElementById("user").value,
+      password: document.getElementById("pass").value
+    })
+  })
+  .then(res=>{
+    if(res.ok){
+      window.location.href="/admin.html";
+    } else {
+      document.getElementById("error").innerText="Hatalı giriş";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
